@@ -12,10 +12,10 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-func NewAppServer(postgresRepository *repositories.PostgresRepository, appLogger *loggers.AppLogger) *AppServer {
+func NewAppServer(appLogger *loggers.AppLogger, postgresRepository *repositories.PostgresRepository) *AppServer {
 	return &AppServer{
-		postgresRepository: postgresRepository,
 		appLogger:          appLogger,
+		postgresRepository: postgresRepository,
 	}
 }
 

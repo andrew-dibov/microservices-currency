@@ -69,7 +69,7 @@ func main() {
 			Timeout: appConfig.App.KeepaliveTimeout,
 		}))
 
-	currency.RegisterCurrencyServer(grpcServer, servers.NewAppServer(postgresRepository, appLogger))
+	currency.RegisterCurrencyServer(grpcServer, servers.NewAppServer(appLogger, postgresRepository))
 
 	appListener, err := net.Listen("tcp", ":"+appConfig.App.Port)
 	if err != nil {

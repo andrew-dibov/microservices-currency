@@ -8,6 +8,6 @@ import (
 
 type AppServer struct {
 	currency.UnimplementedCurrencyServer
-	postgresRepository *repositories.PostgresRepository
 	appLogger          *loggers.AppLogger
+	postgresRepository *repositories.PostgresRepository
 }
