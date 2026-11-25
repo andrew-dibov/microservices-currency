@@ -36,7 +36,10 @@ stop:
 	@docker container stop ${CMD_NAME} > /dev/null 2>&1
 
 up:
-	@docker compose build
+	@docker network inspect microservices >/dev/null 2>&1 || docker network create microservices
+	@docker network inspect microservices-data >/dev/null 2>&1 || docker network create microservices-data
+	@docker network inspect microservices-infra >/dev/null 2>&1 || docker network create microservices-infra
+	
 	@docker compose up -d --no-build
 	@docker compose rm -f currency-postgres-migrate > /dev/null 2>&1 || true
 
@@ -48,6 +51,7 @@ test:
 
 clean:
 	@rm -rf pkg
+	@docker network rm microservices microservices-data microservices-infra
 
 help:
 	@echo "install : установить зависимости и собрать docker образ"
@@ -57,3 +61,4 @@ help:
 	@echo "up      : запустить docker compose проект"
 	@echo "down    : остановить docker compose проект"
 	@echo "test    : запустить тестирование"
+	@echo "clean   : удалить пакеты и сети compose"

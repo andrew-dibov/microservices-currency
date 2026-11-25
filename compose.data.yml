@@ -27,10 +27,10 @@ services:
     container_name: ${CMD_NAME:-microservices-currency}-postgres
 
     volumes:
-      - currency:/var/lib/postgresql/data
+      - currency-postgres:/var/lib/postgresql
 
     networks:
-      - data
+      - microservices-data
 
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-app} -d ${POSTGRES_DB:-currency} -h localhost"]
@@ -38,15 +38,17 @@ services:
 
     env_file: [".env"]
 
-  currency-postgres-migrate:
-    image: migrate/migrate:latest    
+  currency-migrate:
+    image: migrate/migrate:latest
+    container_name: ${CMD_NAME:-microservices-currency}-migrate
+    
     command: ["-path=/migrations", "-database=${POSTGRES_DSN}", "up"]
 
     volumes:
       - ./migrations:/migrations
 
     networks:
-      - data
+      - microservices-data
 
     depends_on:
       currency-postgres:

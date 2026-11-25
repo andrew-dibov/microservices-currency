@@ -1,10 +1,15 @@
 networks:
-  app:
-  data:
+  microservices:
+    name: microservices
+    external: true
 
-volumes:
-  currency:
-    driver: local
+  microservices-data:
+    name: microservices-data
+    external: true
+
+  microservices-infra:
+    name: microservices-infra
+    external: true
 
 # ---
 

@@ -38,8 +38,8 @@ services:
       - ${HOST_PORT:-50052}:${APP_PORT:-50052}
 
     networks:
-      - app
-      - data
+      - microservices
+      - microservices-data
 
     healthcheck:
       test: ["CMD-SHELL", "nc -z localhost ${APP_PORT:-50052} || exit 1"]
@@ -48,7 +48,7 @@ services:
     depends_on:
       currency-postgres:
         condition: service_healthy
-      currency-postgres-migrate:
+      currency-migrate:
         condition: service_completed_successfully
 
     env_file: [".env"]
